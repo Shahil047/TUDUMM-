@@ -1,0 +1,291 @@
+<!-- cart.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | Gaming Store</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:'Orbitron', sans-serif;
+            background:#020617;
+            color:white;
+        }
+
+        /* Navbar */
+
+        .navbar{
+            background:#0f172a;
+            padding:15px 25px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .navbar a{
+            color:#22c55e;
+            text-decoration:none;
+            margin:0 10px;
+        }
+
+        /* Heading */
+
+        h1{
+            text-align:center;
+            color:#22c55e;
+            margin:25px 0;
+        }
+
+        /* Container */
+
+        .container{
+            width:90%;
+            max-width:1000px;
+            margin:auto;
+            padding-bottom:40px;
+        }
+
+        /* Cart Card */
+
+        .cart-card{
+            background:#1e293b;
+            padding:20px;
+            border-radius:12px;
+            margin-bottom:20px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 0 15px rgba(34,197,94,0.15);
+        }
+
+        .left{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .left img{
+            width:120px;
+            height:100px;
+            object-fit:cover;
+            border-radius:10px;
+        }
+
+        .details h3{
+            margin:0;
+            color:#22c55e;
+        }
+
+        .price{
+            color:#22c55e;
+            font-size:20px;
+            margin-top:10px;
+            font-weight:bold;
+        }
+
+        /* Buttons */
+
+        .btn{
+            padding:10px 18px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-family:'Orbitron', sans-serif;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .remove-btn{
+            background:#ef4444;
+            color:white;
+        }
+
+        .remove-btn:hover{
+            background:#dc2626;
+        }
+
+        .add-btn{
+            background:#22c55e;
+            color:black;
+        }
+
+        .add-btn:hover{
+            background:#16a34a;
+        }
+
+        .checkout-btn{
+            background:#3b82f6;
+            color:white;
+        }
+
+        .checkout-btn:hover{
+            background:#2563eb;
+        }
+
+        /* Bottom Section */
+
+        .bottom-section{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-top:30px;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+
+        .total-box{
+            background:#1e293b;
+            padding:20px;
+            border-radius:12px;
+            min-width:250px;
+            box-shadow:0 0 15px rgba(34,197,94,0.15);
+        }
+
+        .total-box h2{
+            color:#22c55e;
+            margin:0;
+        }
+
+        .button-group{
+            display:flex;
+            gap:15px;
+        }
+
+        /* Empty Cart */
+
+        .empty{
+            text-align:center;
+            color:#94a3b8;
+            margin-top:50px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <div>
+            <a href="/">🎮 Gaming Store</a>
+        </div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/product_list/">Products</a>
+            <a href="/cart/">Cart</a>
+        </div>
+
+    </div>
+
+    <!-- Heading -->
+
+    <h1>🛒 Your Cart</h1>
+
+    <!-- Container -->
+
+    <div class="container">
+
+        {% for item in cart %}
+
+        <!-- Cart Item -->
+
+        <div class="cart-card">
+
+            <div class="left">
+
+                <img src="{{ item.image }}" alt="product">
+
+                <div class="details">
+
+                    <h3>{{ item.name }}</h3>
+
+                    <div class="price">
+                        ₹{{ item.price }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Remove -->
+
+            <form method="POST" action="/removefromcart/{{ forloop.counter0 }}/">
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn remove-btn">
+                    🗑 Remove
+                </button>
+
+            </form>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty">
+
+            <h2>🛒 Cart is Empty</h2>
+
+        </div>
+
+        {% endfor %}
+
+        <!-- Bottom Section -->
+
+        {% if cart %}
+
+        <div class="bottom-section">
+
+            <!-- Total -->
+
+            <div class="total-box">
+
+                <h2>Total : ₹{{ total }}</h2>
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="button-group">
+
+                <!-- Add More Products -->
+
+                <a href="/product_list/">
+
+                    <button class="btn add-btn">
+                        ➕ Add More Products
+                    </button>
+
+                </a>
+
+                <!-- Checkout -->
+
+                <a href="/checkout/">
+
+                    <button class="btn checkout-btn">
+                        💳 Checkout
+                    </button>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

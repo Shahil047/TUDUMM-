@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming Products | Gaming Store</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:'Orbitron', sans-serif;
+            background:#020617;
+            color:white;
+        }
+
+        /* Navbar */
+
+        .navbar{
+            background:#0f172a;
+            padding:15px 25px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 0 15px rgba(34,197,94,0.2);
+        }
+
+        .navbar a{
+            color:#22c55e;
+            text-decoration:none;
+            margin:0 10px;
+        }
+
+        /* Heading */
+
+        h1{
+            text-align:center;
+            margin:30px 0;
+            color:#22c55e;
+            font-size:38px;
+        }
+
+        /* Products Grid */
+
+        .container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:25px;
+            padding:25px;
+        }
+
+        /* Product Card */
+
+        .card{
+            background:#1e293b;
+            border-radius:15px;
+            overflow:hidden;
+            text-align:center;
+            box-shadow:0 0 18px rgba(34,197,94,0.2);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 0 25px rgba(34,197,94,0.4);
+        }
+
+        .card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+        }
+
+        .card-content{
+            padding:18px;
+        }
+
+        .card h3{
+            color:#22c55e;
+            margin-bottom:10px;
+        }
+
+        .desc{
+            color:#cbd5e1;
+            font-size:14px;
+            min-height:40px;
+        }
+
+        .price{
+            color:#22c55e;
+            font-size:22px;
+            margin:15px 0;
+            font-weight:bold;
+        }
+
+        /* Buttons */
+
+        .btn-group{
+            display:flex;
+            justify-content:center;
+            gap:10px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            padding:10px 15px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-weight:bold;
+            font-family:'Orbitron', sans-serif;
+            transition:0.3s;
+        }
+
+        .cart-btn{
+            background:#22c55e;
+            color:black;
+        }
+
+        .cart-btn:hover{
+            background:#16a34a;
+            transform:scale(1.05);
+        }
+
+        .wish-btn{
+            background:#ec4899;
+            color:white;
+        }
+
+        .wish-btn:hover{
+            background:#db2777;
+            transform:scale(1.05);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <div>
+            <a href="/">🎮 Gaming Store</a>
+        </div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/products/">Products</a>
+            <a href="/cart/">Cart</a>
+            <a href="/wishlist/">Wishlist</a>
+        </div>
+
+    </div>
+
+    <!-- Heading -->
+
+    <h1>🔥 Gaming Products</h1>
+
+    <!-- Products -->
+
+    <div class="container">
+
+        <!-- Product 1 -->
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=1200&auto=format&fit=crop"
+                 alt="Playstation 5">
+
+            <div class="card-content">
+
+                <h3>Playstation 5</h3>
+
+                <div class="desc">
+                    SONY PlayStation 5 console with ultra HD gaming experience.
+                </div>
+
+                <div class="price">₹49,999</div>
+
+                <div class="btn-group">
+
+                    <!-- Add To Cart -->
+
+                    <form method="POST" action="/addtocart/">
+
+                        {% csrf_token %}
+
+                        <input type="hidden" name="name" value="Playstation 5">
+                        <input type="hidden" name="price" value="49999">
+                        <input type="hidden" name="image"
+                               value="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=1200&auto=format&fit=crop">
+
+                        <button type="submit" class="btn cart-btn">
+                            🛒 Cart
+                        </button>
+
+                    </form>
+
+                    <!-- Wishlist -->
+
+                    <form method="POST" action="/addtowishlist/">
+
+                        {% csrf_token %}
+
+                        <input type="hidden" name="name" value="Playstation 5">
+                        <input type="hidden" name="price" value="49999">
+                        <input type="hidden" name="image"
+                               value="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=1200&auto=format&fit=crop">
+
+                        <button type="submit" class="btn wish-btn">
+                            ❤️ Wishlist
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Product 2 -->
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=1200&auto=format&fit=crop"
+                 alt="Gaming Setup">
+
+            <div class="card-content">
+
+                <h3>Gaming Setup</h3>
+
+                <div class="desc">
+                    Professional gaming TV setup with RGB accessories.
+                </div>
+
+                <div class="price">₹100,499</div>
+
+                <div class="btn-group">
+
+                    <!-- Cart -->
+
+                    <form method="POST" action="/addtocart/">
+
+                        {% csrf_token %}
+
+                        <input type="hidden" name="name" value="Gaming Setup">
+                        <input type="hidden" name="price" value="100499">
+                        <input type="hidden" name="image"
+                               value="https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=1200&auto=format&fit=crop">
+
+                        <button type="submit" class="btn cart-btn">
+                            🛒 Cart
+                        </button>
+
+                    </form>
+
+                    <!-- Wishlist -->
+
+                    <form method="POST" action="/addtowishlist/">
+
+                        {% csrf_token %}
+
+                        <input type="hidden" name="name" value="Gaming Setup">
+                        <input type="hidden" name="price" value="100499">
+                        <input type="hidden" name="image"
+                               value="https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=1200&auto=format&fit=crop">
+
+                        <button type="submit" class="btn wish-btn">
+                            ❤️ Wishlist
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | Gaming Store</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#0f172a;
+            color:white;
+            font-family:'Orbitron', sans-serif;
+        }
+
+        /* Navbar */
+
+        .navbar{
+            background:#020617;
+        }
+
+        .navbar-brand,
+        .nav-link{
+            color:#22c55e !important;
+        }
+
+        /* Feedback Box */
+
+        .feedback-box{
+            background:#1e293b;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 0 20px rgba(34,197,94,0.2);
+            margin-top:60px;
+        }
+
+        h1{
+            text-align:center;
+            color:#22c55e;
+            margin-bottom:30px;
+        }
+
+        .form-control,
+        .form-select{
+            background:#0f172a;
+            border:1px solid #334155;
+            color:white;
+        }
+
+        .form-control:focus,
+        .form-select:focus{
+            background:#0f172a;
+            color:white;
+            border-color:#22c55e;
+            box-shadow:none;
+        }
+
+        .btn-feedback{
+            background:#22c55e;
+            color:black;
+            font-weight:bold;
+            border:none;
+        }
+
+        .btn-feedback:hover{
+            background:#16a34a;
+        }
+
+        footer{
+            background:#020617;
+            text-align:center;
+            padding:20px;
+            margin-top:60px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            🎮 Gaming Store
+        </a>
+
+        <button class="navbar-toggler"
+                data-bs-toggle="collapse"
+                data-bs-target="#nav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="nav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/product_list/">Products</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/cart/">Cart</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/wishlist/">Wishlist</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/feedback/">Feedback</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- Feedback Form -->
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="feedback-box">
+
+                <h1>⭐ Customer Feedback</h1>
+
+                <!-- Success Message -->
+
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                        <div class="alert alert-success">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+                <!-- Form -->
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <!-- Name -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Your Name
+                        </label>
+
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               placeholder="Enter your name"
+                               required>
+
+                    </div>
+
+                    <!-- Email -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               placeholder="Enter your email"
+                               required>
+
+                    </div>
+
+                    <!-- Rating -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Rating
+                        </label>
+
+                        <select name="rating"
+                                class="form-select"
+                                required>
+
+                            <option value="">Choose Rating</option>
+                            <option>⭐ 1 Star</option>
+                            <option>⭐⭐ 2 Stars</option>
+                            <option>⭐⭐⭐ 3 Stars</option>
+                            <option>⭐⭐⭐⭐ 4 Stars</option>
+                            <option>⭐⭐⭐⭐⭐ 5 Stars</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Feedback -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Your Feedback
+                        </label>
+
+                        <textarea name="feedback"
+                                  rows="5"
+                                  class="form-control"
+                                  placeholder="Write your feedback here..."
+                                  required></textarea>
+
+                    </div>
+
+                    <!-- Submit -->
+
+                    <button type="submit"
+                            class="btn btn-feedback w-100">
+
+                        Submit Feedback
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+
+    <p>
+        © 2026 Gaming PC Store | Django Project
+    </p>
+
+</footer>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

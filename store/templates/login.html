@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login - Gaming Store</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #020617, #0f172a);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .register-box {
+            background: rgba(30, 41, 59, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);
+            text-align: center;
+        }
+
+        .register-box h2 {
+            margin-bottom: 20px;
+            color: #22c55e;
+        }
+
+        .input-box {
+            position: relative;
+            margin: 12px 0;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #0f172a;
+            color: white;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: none;
+            height: 70px;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .toggle-eye {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            cursor: pointer;
+            color: #22c55e;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #22c55e;
+            border: none;
+            border-radius: 8px;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        .error {
+            color: #ef4444;
+            margin-top: 10px;
+        }
+
+        .footer-text {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .footer-text a {
+            color: #22c55e;
+            text-decoration: none;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-box">
+        <h2>🎮 Gamer Login</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            
+            <div class="input-box">
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="password" name="password" placeholder="Password" required>
+
+                <span class="toggle-eye" onclick="togglePassword()">
+                    👁
+                </span>
+            </div>
+
+        
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="error">
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </div>
+
+        <div class="footer-text">
+            <p>
+                Dont't have an account?
+                <a href="/register/">Register</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            var password = document.getElementById("password");
+
+            if (password.type === "password") {
+                password.type = "text";
+            } else {
+                password.type = "password";
+            }
+        }
+    </script>
+
+</body>
+</html
